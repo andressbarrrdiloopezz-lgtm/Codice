@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÓDICE MAESTRO - PROTOCOLO CAMARADA X</title>
+    <style>
+        :root {
+            --bg-color: #020202;
+            --card-bg: #0b0b0b;
+            --accent-hero: #00f2ff;
+            --accent-enemy: #ff0044;
+            --accent-place: #00ff73;
+            --accent-beast: #cc00ff;
+            --text-main: #f5f5f5;
+            --text-dim: #b0b0b0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #codice-multiverso { max-width: 1400px; margin: 0 auto; }
+
+        /* Estética Glitch */
+        .glitch-container { text-align: center; margin: 60px 0; }
+        .glitch {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            color: #fff;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+        }
+        .glitch::after {
+            left: 3px; text-shadow: -3px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            100% { clip: rect(89px, 9999px, 98px, 0); }
+        }
+
+        .sub-line { text-align: center; color: var(--accent-place); letter-spacing: 5px; margin-top: -40px; margin-bottom: 60px; font-weight: bold; }
+
+        /* Estructura */
+        .sector-titulo { border-bottom: 2px solid #333; margin: 80px 0 40px; padding-bottom: 10px; }
+        .contenedor-fichas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 25px;
+        }
+
+        .warrior-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 5px;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .warrior-card:hover { border-color: #fff; box-shadow: 0 0 20px rgba(0,242,255,0.1); }
+
+        .card-header {
+            padding: 20px;
+            cursor: pointer;
+            background: #151515;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--accent-hero);
+        }
+
+        .card-header h2 { margin: 0; font-size: 1.2rem; color: var(--accent-hero); letter-spacing: 1px; }
+        .card-header span { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+
+        .card-body {
+            padding: 25px;
+            display: none;
+            background: #080808;
+            border-top: 1px solid #222;
+        }
+
+        .card-body h3 { font-size: 0.85rem; color: #fff; margin-top: 20px; border-left: 3px solid var(--accent-hero); padding-left: 10px; }
+        .text-long { font-size: 0.95rem; line-height: 1.6; color: var(--text-dim); text-align: justify; }
+
+        /* Colores por Categoría */
+        .enemy .card-header { border-bottom-color: var(--accent-enemy); }
+        .enemy h2, .enemy h3 { color: var(--accent-enemy) !important; }
+        .place .card-header { border-bottom-color: var(--accent-place); }
+        .place h2, .place h3 { color: var(--accent-place) !important; }
+        .beast .card-header { border-bottom-color: var(--accent-beast); }
+        .beast h2, .beast h3 { color: var(--accent-beast) !important; }
+
+        /* Habilidades */
+        .lista-habilidades { list-style: none; padding: 0; margin-top: 15px; }
+        .lista-habilidades li { 
+            background: #111; padding: 10px; margin-bottom: 5px; font-size: 0.85rem; 
+            border-left: 2px solid var(--accent-hero);
+        }
+
+        /* Teorías */
+        .theory-card { background: #050505; border: 1px dashed gold; padding: 30px; margin-bottom: 30px; border-radius: 10px; }
+        .theory-card h3 { color: gold; margin-top: 0; text-decoration: underline; }
+
+        .cierre-final { margin-top: 100px; padding: 50px; border-top: 2px solid var(--accent-place); text-align: center; background: #001a00; }
+    </style>
+</head>
+<body>
+
+<div id="codice-multiverso">
+    
+    <div class="glitch-container">
+        <h1 class="glitch" data-text="CÓDICE MAESTRO">CÓDICE MAESTRO</h1>
+        <div class="sub-line">PROTOCOLO CAMARADA X - REGISTRO 2025.12.25</div>
+    </div>
+
+    <div class="sector-titulo"><h2>[ I ] HÉROES DEL DESTINO</h2></div>
+    <div class="contenedor-fichas">
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-goku')"><h2>SON GOKU</h2><span>TRASCENDENCIA DEL VACÍO</span></div>
+            <div class="card-body" id="body-goku">
+                <h3>[ FASE I: EL AISLAMIENTO DIMENSIONAL ]</h3>
+                <p class="text-long">Tras detectar que su sola presencia atraía flotas del Abismo, Goku decidió exiliarse voluntariamente en la Cámara de la Singularidad Infinita. Allí, un segundo equivale a un año. Logró desvincular su conciencia de su cuerpo, permitiendo que su mente combatiera proyecciones de su Ki a velocidades superiores a la luz. Su estructura ósea es ahora indestructible, capaz de soportar el colapso de diez mil galaxias.</p>
+                <h3>[ FASE II: LA MUTACIÓN DEL ULTRA INSTINTO ]</h3>
+                <p class="text-long">El Ultra Instinto se fusionó permanentemente con su ADN. Sus células vibran en una frecuencia de combate perfecta que responde antes de que el peligro se manifieste. Desarrolló el "Impacto Estelar", que golpea el núcleo atómico del rival sin contacto físico.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Impacto Estelar:</strong> Golpe atómico que ignora defensas.</li>
+                    <li><strong>Kamehameha Trascendental:</strong> Teletransportación de energía pura.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-vegeta')"><h2>VEGETA</h2><span>DIOS DE LA DESTRUCCIÓN</span></div>
+            <div class="card-body" id="body-vegeta">
+                <h3>[ LA PURIFICACIÓN DEL EGO ]</h3>
+                <p class="text-long">Entrenó en planetas hostiles donde la atmósfera es veneno concentrado. Absorbió energía directa de supernovas, aprendiendo a convertir cada gramo de daño recibido en combustible espiritual. Su cuerpo desarrolló una armadura de Ki natural que desintegra cualquier materia orgánica o inorgánica al contacto.</p>
+                <h3>[ MAESTRÍA DE LA MATERIA OSCURA ]</h3>
+                <p class="text-long">Control absoluto sobre la energía Hakai. Puede reconfigurar la realidad hostil a nivel subatómico, creando campos que anulan la magia. Su orgullo es ahora el motor gravitatorio que mantiene unida su propia galaxia protectora.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Destello Final del Vacío:</strong> Borrado de conceptos abstractos.</li>
+                    <li><strong>Armadura Reactiva:</strong> Escudo de desintegración atómica.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-naruto')"><h2>NARUTO UZUMAKI</h2><span>SOBERANO DEL EQUILIBRIO</span></div>
+            <div class="card-body" id="body-naruto">
+                <h3>[ ARQUITECTO DE LA PAZ GLOBAL ]</h3>
+                <p class="text-long">Diseñó la "Red Neural Uzumaki", conectando los núcleos de Chakra de todas las dimensiones aliadas. Mantiene un millón de clones de sombra en el espacio profundo para detectar anomalías espacio-temporales antes de que se conviertan en grietas abisales.</p>
+                <h3>[ MAESTRÍA DEL SABIO DEL ORIGEN ]</h3>
+                <p class="text-long">Fusión total con la "Quintaesencia Vital" de todos los Bijūs. Su Rasenshuriken de Colapso Dimensional posee la capacidad de absorber agujeros negros. Actualmente funciona como un sol viviente para mundos que perdieron sus estrellas.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Colapso Dimensional:</strong> Sello permanente de grietas.</li>
+                    <li><strong>Modo Sabio Cósmico:</strong> Percepción a escala galáctica.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-luffy')"><h2>MONKEY D. LUFFY</h2><span>DIOS DEL SOL ETERNO</span></div>
+            <div class="card-body" id="body-luffy">
+                <h3>[ TRAVESÍA DE LA ANTIFÍSICA ]</h3>
+                <p class="text-long">Llevó a su tripulación a los Mares de la Antifísica, donde el tiempo fluye según la intensidad de las risas. Su cuerpo de goma se adaptó a presiones que aplastarían gigantes. Su despertar alcanzó la "Imaginación Absoluta", donde la realidad es una extensión de su deseo.</p>
+                <h3>[ HAKI DE CONQUISTA ESPACIAL ]</h3>
+                <p class="text-long">Su Gear 5: Eterno le permite existir fuera de la línea temporal. Su sola presencia emite ondas de choque que desintegran la malicia. Se ha convertido en el símbolo máximo de la libertad multiversal, rompiendo cualquier cadena del destino.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Dawn Galaxy:</strong> Puñetazo planetario de caucho.</li>
+                    <li><strong>Libertad Absoluta:</strong> Inmunidad a prisiones dimensionales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-saitama')"><h2>SAITAMA</h2><span>LÍMITE ROTO</span></div>
+            <div class="card-body" id="body-saitama">
+                <h3>[ NÚCLEO ESTELAR ]</h3>
+                <p class="text-long">Pasó 20 años realizando su rutina diaria en el corazón de una estrella de neutrones activa, bajo presiones billones de veces superiores a la Tierra. Su densidad atómica es invulnerable a cualquier arma de antimateria fabricada en el multiverso.</p>
+                <h3>[ INDIFERENCIA CÓSMICA ]</h3>
+                <p class="text-long">Posee el "Golpe de la Verdad Única", un movimiento que no requiere fuerza, sino la simple decisión mental de que el combate ha terminado. Es la única anomalía que Tarhk' Nok no puede explicar ni controlar bajo sus leyes divinas.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Golpe de la Verdad:</strong> Finalización instantánea del evento.</li>
+                    <li><strong>Inercia Infinita:</strong> Trayectoria imparable por la física.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-deku')"><h2>IZUKU MIDORIYA</h2><span>ANALISTA INFINITO</span></div>
+            <div class="card-body" id="body-deku">
+                <h3>[ EL FLUJO DE LA UNIDAD ]</h3>
+                <p class="text-long">Fusionó los siete Quirks en una técnica unificada. Su capacidad de análisis procesa millones de escenarios por segundo, permitiéndole predecir la victoria antes del inicio. Catalogó cada debilidad técnica de la Orden del Abismo.</p>
+                <h3>[ TRANSMISIÓN DE SIGLO ]</h3>
+                <p class="text-long">Manipula la energía cinética para golpear con una velocidad tal que el impacto es percibido como cien años de castigo físico ininterrumpido en una milésima de segundo. Es el estratega supremo de la resistencia.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Precognición Analítica:</strong> Cálculo de rutas críticas.</li>
+                    <li><strong>Fajin de Trascendencia:</strong> Multiplicador cinético x1000.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warrior-card">
+            <div class="card-header" onclick="toggleFicha('body-mystery')"><h2>EL HÉROE MISTERIOSO</h2><span>SOMBRA DEL SACRIFICIO</span></div>
+            <div class="card-body" id="body-mystery">
+                <h3>[ EL GRAN SACRIFICIO ]</h3>
+                <p class="text-long">El único capaz de enfrentar a Tarhk' Nok hace cinco mil millones de años. Para salvar la existencia, activó el "Sello del Olvido", una técnica que encerró al Creador pero borró su propia identidad de todos los registros históricos del tiempo.</p>
+                <h3>[ FILO DEL OLVIDO ]</h3>
+                <p class="text-long">Empuña una espada que corta la idea misma de la existencia del rival. Habita en las fisuras de la realidad, esperando el momento en que los nuevos 7 pilares estén listos para el enfrentamiento final.</p>
+                <ul class="lista-habilidades">
+                    <li><strong>Filo del Olvido:</strong> Borrado conceptual de objetivos.</li>
+                    <li><strong>Manto de la Nada:</strong> Invisibilidad ante deidades.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="sector-titulo"><h2>[ II ] ANTAGONISTAS</h2></div>
+    <div class="contenedor-fichas">
+        <div class="warrior-card enemy">
+            <div class="card-header" onclick="toggleFicha('body-tarhk')"><h2>TARHK' NOK</h2><span>EL CREADOR SUPREMO</span></div>
+            <div class="card-body" id="body-tarhk">
+                <h3>[ ARQUITECTO DE LA TOTALIDAD ]</h3>
+                <p class="text-long">Tarhk' Nok es la singularidad original. Él no solo creó los universos, sino que escribió cada ley física y divina que rige la existencia. Tras billones de años, concluyó que la vida es un error de diseño y busca el "Reinicio de la Nada". Su poder emana de la misma materia que creó; por lo tanto, solo puede ser dañado por seres que han evolucionado más allá de sus propias leyes divinas.</p>
+            </div>
+        </div>
+        <div class="warrior-card enemy">
+            <div class="card-header" onclick="toggleFicha('body-abismo')"><h2>LA ORDEN DEL ABISMO</h2><span>VERDUGOS DEL CREADOR</span></div>
+            <div class="card-body" id="body-abismo">
+                <h3>[ LOS EJECUTORES ]</h3>
+                <p class="text-long">Ejército compuesto por restos de civilizaciones que juraron lealtad al Creador a cambio de sobrevivir al reinicio. Operan infiltrando realidades y corrompiendo guerreros poderosos mediante el uso de energía negativa. Su jerarquía es una meritocracia de la nada absoluta.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="sector-titulo"><h2>[ III ] BESTIARIO DEL ABISMO</h2></div>
+    <div class="contenedor-fichas">
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b1')"><h2>1. SOLDADO DE SOMBRA</h2></div><div class="card-body" id="b1"><p class="text-long">Infantería ectoplasmática. Se regeneran absorbiendo la luz ambiental.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b2')"><h2>2. GUERRERO DE ASALTO</h2></div><div class="card-body" id="b2"><p class="text-long">Híbridos ADN Saiyan con piel de obsidiana. Fuerza física extrema.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b3')"><h2>3. GUERRERO DE ÉLITE</h2></div><div class="card-body" id="b3"><p class="text-long">Comandantes con capas espacio-temporales. Ignoran defensas físicas.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b4')"><h2>4. MAGO DEL ABISMO</h2></div><div class="card-body" id="b4"><p class="text-long">Lanzan la Maldición del Bloqueo, sellando Ki y Chakra temporalmente.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b5')"><h2>5. DEVORADOR TITÁN</h2></div><div class="card-body" id="b5"><p class="text-long">Escala lunar. Cañones de borrado masivo capaces de destruir planetas.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b6')"><h2>6. ACECHADOR</h2></div><div class="card-body" id="b6"><p class="text-long">Cuatro brazos, garras monomoleculares. Maestros del sigilo dimensional.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b7')"><h2>7. MOSCAS DEL CAOS</h2></div><div class="card-body" id="b7"><p class="text-long">Parásitos microscópicos que devoran el oxígeno de mundos enteros.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b8')"><h2>8. CABALLERO DE SANGRE</h2></div><div class="card-body" id="b8"><p class="text-long">Reflejan el daño físico recibido directamente al cuerpo del atacante.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b9')"><h2>9. TEJEDOR DE PESADILLAS</h2></div><div class="card-body" id="b9"><p class="text-long">Atacan el remordimiento y el miedo. Solo el Ultra Instinto los evade.</p></div></div>
+        <div class="warrior-card beast"><div class="card-header" onclick="toggleFicha('b10')"><h2>10. HERALDO DEL COLAPSO</h2></div><div class="card-body" id="b10"><p class="text-long">Borran el pasado de sus enemigos para debilitar su presente. Forma pura.</p></div></div>
+    </div>
+
+    <div class="sector-titulo"><h2>[ IV ] TEORÍAS DE TRASCENDENCIA</h2></div>
+    <div class="theory-card">
+        <h3>I. RESONANCIA DE LA IDENTIDAD PURA</h3>
+        <p class="text-long">Postula que el control mental del Abismo no es irreversible. Al emitir una vibración de Ki que coincida exactamente con la firma energética de nacimiento del sujeto, combinada con un estímulo emocional masivo, el sello de Tarhk' Nok entra en fase crítica y se desintegra.</p>
+    </div>
+    <div class="theory-card">
+        <h3>II. ECUACIÓN DEL ANCLA EXISTENCIAL</h3>
+        <p class="text-long">Establece que para rescatar a una entidad de la Prisión del Vacío se requiere un intercambio de masa existencial. Sin embargo, Midoriya teoriza que el uso de Fragmentos de Génesis puede engañar a la ley de conservación, permitiendo extracciones sin sacrificios.</p>
+    </div>
+    <div class="theory-card">
+        <h3>III. EL DESPERTAR DEL SÉPTIMO ACORDE</h3>
+        <p class="text-long">Sugiere que la unión armónica de las 7 energías de los pilares actuales generará el "Acorde de la Creación". Esta frecuencia no busca la destrucción de Tarhk' Nok, sino forzar su re-evaluación del multiverso mediante una sobrecarga de esperanza pura.</p>
+    </div>
+
+    <div class="cierre-final">
+        <h2 style="color: var(--accent-place); font-size: 1.5rem;">CÓDICE TERMINADO, ESPERANDO ACTUALIZACIÓN...</h2>
+        <p style="color: gold; font-weight: bold;">CAMARADA X - REGISTRO MAESTRO 2025</p>
+    </div>
+
+</div>
+
+<script>
+    function toggleFicha(id) {
+        const body = document.getElementById(id);
+        if (body) {
+            if (body.style.display === "block") {
+                body.style.display = "none";
+            } else {
+                body.style.display = "block";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
